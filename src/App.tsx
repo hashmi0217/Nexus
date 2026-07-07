@@ -22,10 +22,11 @@ import { InvestorsPage } from './pages/investors/InvestorsPage';
 import { EntrepreneursPage } from './pages/entrepreneurs/EntrepreneursPage';
 import { MessagesPage } from './pages/messages/MessagesPage';
 import { NotificationsPage } from './pages/notifications/NotificationsPage';
-import { DocumentsPage } from './pages/documents/DocumentsPage';
+import { DocumentsPage } from './pages/documents/DocumentsPage'; // ✒️ Main Document Chamber Page
 import { SettingsPage } from './pages/settings/SettingsPage';
 import { HelpPage } from './pages/help/HelpPage';
-import { DealsPage } from './pages/deals/DealsPage';
+import { CalendarPage } from './pages/calendar/CalendarPage';
+import { VideoCallPage } from './pages/video/VideoCallPage'; 
 
 // Chat Pages
 import { ChatPage } from './pages/chat/ChatPage';
@@ -56,6 +57,14 @@ function App() {
             <Route index element={<InvestorsPage />} />
           </Route>
           
+          <Route path="/calendar" element={<DashboardLayout />}>
+            <Route index element={<CalendarPage />} />
+          </Route>
+          
+          <Route path="/video-pitch" element={<DashboardLayout />}>
+            <Route index element={<VideoCallPage />} />
+          </Route>
+          
           <Route path="/entrepreneurs" element={<DashboardLayout />}>
             <Route index element={<EntrepreneursPage />} />
           </Route>
@@ -68,7 +77,13 @@ function App() {
             <Route index element={<NotificationsPage />} />
           </Route>
           
+          {/* 💼 Entrepreneur View: Documents Chamber */}
           <Route path="/documents" element={<DashboardLayout />}>
+            <Route index element={<DocumentsPage />} />
+          </Route>
+          
+          {/* 🤝 Investor View: Deals Chamber (Mapped to DocumentsPage for E-Signature Pad) */}
+          <Route path="/deals" element={<DashboardLayout />}>
             <Route index element={<DocumentsPage />} />
           </Route>
           
@@ -78,10 +93,6 @@ function App() {
           
           <Route path="/help" element={<DashboardLayout />}>
             <Route index element={<HelpPage />} />
-          </Route>
-          
-          <Route path="/deals" element={<DashboardLayout />}>
-            <Route index element={<DealsPage />} />
           </Route>
           
           {/* Chat Routes */}
